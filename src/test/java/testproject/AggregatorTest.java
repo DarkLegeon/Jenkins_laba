@@ -2,6 +2,7 @@ package testproject;
 
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AggregatorTest {
 
@@ -26,5 +27,17 @@ public class AggregatorTest {
         agr.addValue(val);
         agr.addValue(val);
         assertThat(agr.getSum()).isEqualTo(val * 2);
+    }
+
+    @Test
+    void testReset() {
+        Aggregator aggregator = new Aggregator();
+        aggregator.addValue(5.0);
+        aggregator.addValue(3.0);
+        assertEquals(8.0, aggregator.getSum());
+
+        // Вызываем reset и проверяем, что сумма обнулилась
+        aggregator.reset();
+        assertEquals(0.0, aggregator.getSum());
     }
 }
