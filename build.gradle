@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'jacoco' // Добавляем плаги JaCoco
 }
 
 repositories {
@@ -14,6 +15,27 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+// Настройка JaCoco
+jacoco {
+    toolVersion = "0.8.11"
+}
+
+jacocoTestReport {
+    dependsOn test  // отчёт генерируется после тестов
+
+    reports {
+        xml.required = true   // XML для Jenkins
+        html.required = true  // HTML для просмотра в браузере
+    }
+
+    // Исключаем тестовый код из отчёта покрытия
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: ['**/test/**'])
+        }))
+    }
 }
 
 tasks.withType(JavaCompile) {
